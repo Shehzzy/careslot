@@ -1,0 +1,17 @@
+{
+  "name": "careslot",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CareSlot is a full-stack MERN clinic appointment system: find doctors, book real time slots without double-booking, and manage appointments as a patient, doctor or admin.",
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev --prefix server\" \"npm run dev --prefix client\"",
+    "seed": "npm run seed --prefix server",
+    "test": "npm test --prefix server",
+    "build": "npm run build --prefix client",
+    "start": "npm start --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
