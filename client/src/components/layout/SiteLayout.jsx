@@ -9,7 +9,9 @@ export default function SiteLayout() {
   const { user, logout } = useAuth();
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
-  useEffect(() => setOpen(false), [pathname]);
+  useEffect(() => {
+    setOpen(false);
+  }, [pathname]);
 
   const link = ({ isActive }) => `flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-semibold ${isActive ? 'text-brand-700' : 'text-slate-600 hover:text-slate-900'}`;
   const dash = user?.role === 'admin' ? '/admin' : user?.role === 'doctor' ? '/doctor' : null;
